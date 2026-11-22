@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 import { imageTools } from "@/lib/tools/tools";
 import { guides } from "@/lib/guides/guides";
@@ -83,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   /*
    * Standalone image and PDF tools
-   * English-only pages for now.
+   * English-only pages unless localized routes are implemented.
    */
   const standaloneToolPages: MetadataRoute.Sitemap = [
     {
@@ -116,9 +115,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
 
-    // PDF Tools
     {
       url: `${BASE_URL}/pdf-to-jpg`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+
+    {
+      url: `${BASE_URL}/heic-to-jpg`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+
+    {
+      url: `${BASE_URL}/image-metadata-viewer`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -153,9 +163,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  /*
-   * Final sitemap
-   */
   return [
     ...staticPages,
     ...toolPages,
