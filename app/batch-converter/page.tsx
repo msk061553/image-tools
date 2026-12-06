@@ -4,7 +4,7 @@ import BatchImageConverter from "@/components/BatchImageConverter";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 export const metadata: Metadata = {
   title: "Batch Image Converter - Convert Multiple Images Online",

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { imageTools, pdfTools } from "@/lib/tools/tools";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const groups = [
   {
@@ -108,7 +107,6 @@ export default function Header() {
 
             <Link href="/guides" className="font-medium transition hover:text-blue-600">Guides</Link>
             <Link href="/about" className="font-medium transition hover:text-blue-600">About</Link>
-            <LanguageSwitcher />
           </nav>
         </div>
       </div>

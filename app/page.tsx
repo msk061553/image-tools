@@ -4,7 +4,7 @@ import { imageTools, pdfTools } from "@/lib/tools/tools";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 export const metadata: Metadata = {
   title: "Free Online Image & PDF Tools",
@@ -12,16 +12,6 @@ export const metadata: Metadata = {
     "Free online image and PDF tools. Convert, compress, resize, crop, inspect image metadata, and turn PDF pages into JPG files directly in your browser.",
   alternates: {
     canonical: BASE_URL,
-    languages: {
-      en: BASE_URL,
-      ko: `${BASE_URL}/ko`,
-      ja: `${BASE_URL}/ja`,
-      zh: `${BASE_URL}/zh`,
-      es: `${BASE_URL}/es`,
-      de: `${BASE_URL}/de`,
-      fr: `${BASE_URL}/fr`,
-      "x-default": BASE_URL,
-    },
   },
   openGraph: {
     title: "Free Online Image & PDF Tools",

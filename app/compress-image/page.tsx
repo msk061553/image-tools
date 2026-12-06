@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 export const metadata: Metadata = {
   title: "Compress Image - Reduce JPG, PNG & WebP File Size",

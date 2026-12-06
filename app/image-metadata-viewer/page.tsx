@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ImageMetadataViewer from "@/components/ImageMetadataViewer";
 
-const url = "https://convertimagefreely.com/image-metadata-viewer";
+const url = "https://www.convertimagefreely.com/image-metadata-viewer";
 export const metadata: Metadata = {
   title: "Image Metadata Viewer - View EXIF Data Online Free",
   description: "View image EXIF metadata online. Check camera model, date, exposure settings and GPS coordinates privately in your browser.",

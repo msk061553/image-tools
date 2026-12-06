@@ -4,7 +4,7 @@ import ImageResizer from "@/components/ImageResizer";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 export const metadata: Metadata = {
   title: "Resize Image - Resize JPG, PNG & WebP Online",

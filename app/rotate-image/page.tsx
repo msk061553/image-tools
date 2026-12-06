@@ -4,7 +4,7 @@ import ImageRotator from "@/components/ImageRotator";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 export const metadata: Metadata = {
   title: "Rotate & Flip Image - Rotate JPG, PNG & WebP Online",

@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   const BASE_URL =
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://convertimagefreely.com";
+    "https://www.convertimagefreely.com";
 
   return {
     rules: {

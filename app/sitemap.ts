@@ -1,172 +1,41 @@
 import type { MetadataRoute } from "next";
-import { imageTools } from "@/lib/tools/tools";
+import { imageTools, pdfTools, utilityTools } from "@/lib/tools/tools";
 import { guides } from "@/lib/guides/guides";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
-const locales = [
-  "en",
-  "ko",
-  "ja",
-  "zh",
-  "es",
-  "de",
-  "fr",
-] as const;
+// Tool pages that are not part of the generated converter set.
+const standaloneTools = [
+  "compress-image",
+  "resize-image",
+  "crop-image",
+  "rotate-image",
+  "batch-converter",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  /*
-   * Main / locale pages
-   */
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: BASE_URL,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-
-    ...locales
-      .filter((locale) => locale !== "en")
-      .map((locale) => ({
-        url: `${BASE_URL}/${locale}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.9,
-      })),
-
-    {
-      url: `${BASE_URL}/about`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-
-    {
-      url: `${BASE_URL}/contact`,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-
-    {
-      url: `${BASE_URL}/privacy`,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-
-    {
-      url: `${BASE_URL}/terms`,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
+  const paths = [
+    "",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    ...imageTools.map((t) => `/${t.slug}`),
+    ...standaloneTools.map((slug) => `/${slug}`),
+    ...pdfTools.map((t) => `/${t.slug}`),
+    ...utilityTools.map((t) => `/${t.slug}`),
+    "/guides",
+    "/guides/image-format-comparison",
+    "/guides/image-compression-test",
+    ...guides.map((g) => `/guides/${g.slug}`),
   ];
 
-  /*
-   * Image conversion tools
-   */
-  const toolPages: MetadataRoute.Sitemap =
-    imageTools.flatMap((tool) => [
-      {
-        url: `${BASE_URL}/${tool.slug}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.8,
-      },
-
-      ...locales
-        .filter((locale) => locale !== "en")
-        .map((locale) => ({
-          url: `${BASE_URL}/${locale}/${tool.slug}`,
-          changeFrequency: "monthly" as const,
-          priority: 0.8,
-        })),
-    ]);
-
-  /*
-   * Standalone image and PDF tools
-   * English-only pages unless localized routes are implemented.
-   */
-  const standaloneToolPages: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/compress-image`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE_URL}/resize-image`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE_URL}/crop-image`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE_URL}/rotate-image`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE_URL}/batch-converter`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE_URL}/pdf-to-jpg`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE_URL}/heic-to-jpg`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE_URL}/image-metadata-viewer`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
-
-  /*
-   * Guides
-   */
-  const guidePages: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/guides`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-
-    ...guides.map((guide) => ({
-      url: `${BASE_URL}/guides/${guide.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-
-    {
-      url: `${BASE_URL}/guides/image-format-comparison`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE_URL}/guides/image-compression-test`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
-
-  return [
-    ...staticPages,
-    ...toolPages,
-    ...standaloneToolPages,
-    ...guidePages,
-  ];
+  // De-duplicate while keeping order.
+  return Array.from(new Set(paths)).map((path) => ({
+    url: `${BASE_URL}${path}`,
+    changeFrequency: "monthly" as const,
+    priority: path === "" ? 1 : path.startsWith("/guides") ? 0.7 : 0.8,
+  }));
 }

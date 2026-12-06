@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PdfToJpgConverter from "@/components/PdfToJpgConverter";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://convertimagefreely.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.convertimagefreely.com";
 
 export const metadata: Metadata = {
   title: "PDF to JPG Converter – Convert PDF Pages to JPG Online",

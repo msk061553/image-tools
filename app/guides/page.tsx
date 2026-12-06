@@ -4,7 +4,7 @@ import { guides } from "@/lib/guides/guides";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 export const metadata: Metadata = {
   title: "Image Guides - ConvertImageFreely",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HeicToJpg from "@/components/HeicToJpg";
 
-const url = "https://convertimagefreely.com/heic-to-jpg";
+const url = "https://www.convertimagefreely.com/heic-to-jpg";
 export const metadata: Metadata = {
   title: "HEIC to JPG Converter - Free Online HEIC Converter",
   description: "Convert HEIC and HEIF photos to JPG online for free. Convert multiple images in your browser without uploading files.",

@@ -12,7 +12,7 @@ type PageProps = {
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 function replaceVariables(
   text: string,
@@ -73,16 +73,6 @@ export async function generateMetadata({
 
     alternates: {
       canonical: url,
-      languages: {
-        en: url,
-        ko: `${BASE_URL}/ko/${tool.slug}`,
-        ja: `${BASE_URL}/ja/${tool.slug}`,
-        zh: `${BASE_URL}/zh/${tool.slug}`,
-        es: `${BASE_URL}/es/${tool.slug}`,
-        de: `${BASE_URL}/de/${tool.slug}`,
-        fr: `${BASE_URL}/fr/${tool.slug}`,
-        "x-default": url,
-      },
     },
 
     openGraph: {

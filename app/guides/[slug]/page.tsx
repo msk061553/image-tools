@@ -11,7 +11,7 @@ type PageProps = {
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 export async function generateStaticParams() {
   return guides.map((guide) => ({

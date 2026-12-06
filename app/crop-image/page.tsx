@@ -4,7 +4,7 @@ import ImageCropper from "@/components/ImageCropper";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://convertimagefreely.com";
+  "https://www.convertimagefreely.com";
 
 export const metadata: Metadata = {
   title: "Crop Image - Crop JPG, PNG & WebP Online",
