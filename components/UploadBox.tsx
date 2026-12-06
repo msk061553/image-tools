@@ -26,6 +26,9 @@ export default function UploadBox({
   locale = "en",
 }: UploadBoxProps) {
   const t = getTranslations(locale);
+
+  // WebP output starts at 80: at 92 a converted JPG often becomes larger.
+  const defaultQuality = outputFormat === "webp" ? 80 : 92;
   
   const [selectedFile, setSelectedFile] =
     useState<File | null>(null);
@@ -46,7 +49,7 @@ export default function UploadBox({
     useState("");
 
   const [quality, setQuality] =
-    useState(92);
+    useState(defaultQuality);
 
   const [convertedSize, setConvertedSize] =
     useState<number | null>(null);
@@ -290,7 +293,7 @@ export default function UploadBox({
     setError("");
     setConvertedSize(null);
     setCompressionRate(null);
-    setQuality(92);
+    setQuality(defaultQuality);
   }
 
   const acceptType =

@@ -198,6 +198,49 @@ export default function Home() {
         </div>
       </section>
 
+      {/* What is different */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+          <div className="mb-12 text-center">
+            <div className="text-sm font-semibold uppercase tracking-wider text-purple-600">What you will find here</div>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">Tools backed by real numbers</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-gray-500">Besides the usual converters, we focus on the questions people actually get stuck on: file-size limits, what a conversion really does to a file, and what a platform asks for.</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="rounded-2xl border border-blue-100 bg-white p-7 shadow-sm">
+              <h3 className="text-lg font-bold text-gray-900">Compress to an exact file size</h3>
+              <p className="mt-3 text-sm leading-6 text-gray-600">Upload forms usually state a limit in KB or MB. Pick a target and the tool keeps the highest quality that fits under it, then shows the quality and dimensions it ended up with.</p>
+              <div className="mt-4 flex flex-wrap gap-2 text-sm font-medium">
+                <Link href="/compress-image-to-50kb" className="rounded-full border border-gray-200 px-3 py-1 text-blue-700 hover:border-blue-300">50 KB</Link>
+                <Link href="/compress-image-to-100kb" className="rounded-full border border-gray-200 px-3 py-1 text-blue-700 hover:border-blue-300">100 KB</Link>
+                <Link href="/compress-image-to-200kb" className="rounded-full border border-gray-200 px-3 py-1 text-blue-700 hover:border-blue-300">200 KB</Link>
+                <Link href="/compress-image-to-500kb" className="rounded-full border border-gray-200 px-3 py-1 text-blue-700 hover:border-blue-300">500 KB</Link>
+                <Link href="/compress-image-to-1mb" className="rounded-full border border-gray-200 px-3 py-1 text-blue-700 hover:border-blue-300">1 MB</Link>
+                <Link href="/compress-image-to-2mb" className="rounded-full border border-gray-200 px-3 py-1 text-blue-700 hover:border-blue-300">2 MB</Link>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-purple-100 bg-white p-7 shadow-sm">
+              <h3 className="text-lg font-bold text-gray-900">Measured, not guessed</h3>
+              <p className="mt-3 text-sm leading-6 text-gray-600">When a page says one format is smaller than another, the figure comes from our own test files, with the method explained. For example, a small PNG screenshot can get several times larger as a JPG.</p>
+              <div className="mt-4 flex flex-col gap-2 text-sm font-semibold text-purple-700">
+                <Link href="/guides/image-format-comparison" className="hover:underline">JPG vs PNG vs WebP →</Link>
+                <Link href="/guides/image-compression-test" className="hover:underline">Image compression test →</Link>
+                <Link href="/about" className="hover:underline">How we measure →</Link>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-blue-100 bg-white p-7 shadow-sm">
+              <h3 className="text-lg font-bold text-gray-900">Official size specs</h3>
+              <p className="mt-3 text-sm leading-6 text-gray-600">Image requirements read from the platform&apos;s own help pages, with a link to the source and the date we checked them.</p>
+              <div className="mt-4 flex flex-col gap-2 text-sm font-semibold text-blue-700">
+                <Link href="/youtube-thumbnail-size" className="hover:underline">YouTube thumbnail size →</Link>
+                <Link href="/youtube-banner-size" className="hover:underline">YouTube banner size →</Link>
+                <Link href="/favicon-size" className="hover:underline">Favicon size →</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Guides */}
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">

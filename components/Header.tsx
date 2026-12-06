@@ -24,7 +24,15 @@ const groups = [
   {
     title: "Optimize",
     color: "orange",
-    links: [{ slug: "compress-image", title: "Compress Image" }],
+    links: [
+      { slug: "compress-image", title: "Compress Image" },
+      { slug: "compress-image-to-50kb", title: "Compress to 50 KB" },
+      { slug: "compress-image-to-100kb", title: "Compress to 100 KB" },
+      { slug: "compress-image-to-200kb", title: "Compress to 200 KB" },
+      { slug: "compress-image-to-500kb", title: "Compress to 500 KB" },
+      { slug: "compress-image-to-1mb", title: "Compress to 1 MB" },
+      { slug: "compress-image-to-2mb", title: "Compress to 2 MB" },
+    ],
   },
   {
     title: "Analyze",

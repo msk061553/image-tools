@@ -66,7 +66,7 @@ export default function ConverterDetails({ slug }: { slug: string }) {
               image format guide
             </Link>
             , encoded with Pillow at the quality shown (this tool&apos;s
-            default is 92). Browser encoders differ, PNG sizes especially, and
+            default is 92 for JPG output and 80 for WebP output). Browser encoders differ, PNG sizes especially, and
             your own images will behave differently, so treat these as
             examples, not promises.
           </p>

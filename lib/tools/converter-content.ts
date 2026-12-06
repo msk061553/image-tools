@@ -49,7 +49,7 @@ const shot = `UI screenshot ${S.dims}`;
 
 /**
  * Written per converter. Every number quoted in the text comes from
- * converter-measurements.ts or from the tool's code (default quality 92,
+ * converter-measurements.ts or from the tool's code (default quality 92 for JPG output and 80 for WebP output,
  * white background for JPG output, no EXIF in the output).
  */
 export const converterContent: ConverterContent[] = [
@@ -186,7 +186,7 @@ export const converterContent: ConverterContent[] = [
       },
       {
         title: "The quality setting decides whether you save space",
-        body: "At the tool's default quality of 92, our sample photo became larger as WebP than as the JPG it came from. At quality 80 it shrank by more than half.",
+        body: "At quality 92, our sample photo became larger as WebP than as the JPG it came from. At quality 80, which is where this tool starts for WebP output, it shrank by more than half.",
       },
       {
         title: "Not every program accepts WebP",
@@ -210,7 +210,7 @@ export const converterContent: ConverterContent[] = [
     problems: [
       {
         problem: "The WebP is bigger than my JPG.",
-        fix: "The JPG was saved at a lower quality than WebP's setting. Lower the quality slider; our photo only got smaller once we went below the default.",
+        fix: "The JPG was saved at a lower quality than WebP's setting. Lower the quality slider; our photo only got smaller once we went below 92. The tool starts WebP output at 80.",
       },
       {
         problem: "A form rejects the WebP.",
@@ -224,7 +224,7 @@ export const converterContent: ConverterContent[] = [
     faq: [
       {
         q: "What quality should I use for JPG to WebP?",
-        a: "Our sample photo only got smaller below the default 92. At 80 it went from 380.9 to 164.9 kB. Try 80 and check the preview.",
+        a: "Our sample photo only got smaller below 92. At 80, the tool's starting point for WebP, it went from 380.9 to 164.9 kB. Check the preview and adjust.",
       },
       {
         q: "Should I convert from the JPG or from the original?",
@@ -247,7 +247,7 @@ export const converterContent: ConverterContent[] = [
       },
       {
         title: "The result is lossy",
-        body: "At the default quality of 92 the WebP is already a lossy copy. If you need pixel-exact output, keep the PNG.",
+        body: "At the settings we measured (80 and 92) the WebP is a lossy copy. If you need pixel-exact output, keep the PNG.",
       },
       {
         title: "Big photos win, small graphics may not",

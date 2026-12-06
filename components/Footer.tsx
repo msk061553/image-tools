@@ -15,8 +15,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-3 max-w-sm text-sm leading-6 text-gray-500">
-              Simple and free image conversion tools that work directly in your
-              browser.
+              Free image and PDF tools that run in your browser, with measured
+              guides and official size specs.
             </p>
           </div>
 
@@ -87,38 +87,41 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Social */}
+          {/* Size guides */}
           <div>
             <h3 className="text-sm font-semibold text-gray-900">
-              Connect
+              Size Guides
             </h3>
 
-            <div className="mt-4 flex items-center gap-3">
-              <span
-                aria-label="Social links coming soon"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-sm text-gray-500"
+            <nav className="mt-4 flex flex-col gap-2.5 text-sm text-gray-500">
+              <Link
+                href="/compress-image"
+                className="transition hover:text-blue-600"
               >
-                X
-              </span>
+                Compress to a file size
+              </Link>
 
-              <span
-                aria-label="Social links coming soon"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-sm text-gray-500"
+              <Link
+                href="/youtube-thumbnail-size"
+                className="transition hover:text-blue-600"
               >
-                G
-              </span>
+                YouTube thumbnail size
+              </Link>
 
-              <span
-                aria-label="Social links coming soon"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-sm text-gray-500"
+              <Link
+                href="/youtube-banner-size"
+                className="transition hover:text-blue-600"
               >
-                I
-              </span>
-            </div>
+                YouTube banner size
+              </Link>
 
-            <p className="mt-3 text-xs leading-5 text-gray-400">
-              More ways to connect will be added later.
-            </p>
+              <Link
+                href="/favicon-size"
+                className="transition hover:text-blue-600"
+              >
+                Favicon size
+              </Link>
+            </nav>
           </div>
         </div>
 
