@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ImageCompressor from "@/components/ImageCompressor";
 import Link from "next/link";
+import { targetSizes } from "@/lib/tools/target-sizes";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -97,6 +98,32 @@ export default function CompressImagePage() {
             Your images are processed directly in your browser. No server
             upload is required.
           </p>
+        </div>
+      </section>
+
+      {/* =========================================================
+          Compress to a specific size
+      ========================================================= */}
+      <section className="border-b border-blue-100 bg-gray-50">
+        <div className="mx-auto max-w-4xl px-6 py-12 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+            Need a specific file size?
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl leading-7 text-gray-600">
+            Choose &quot;To a target size&quot; in the tool above, or open a page
+            with the limit already set and see what quality to expect.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {targetSizes.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/${t.slug}`}
+                className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-blue-300 hover:text-blue-600"
+              >
+                Compress to {t.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

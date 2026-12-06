@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getToolUiLocale, toolUiTranslations } from "@/lib/tool-ui-i18n";
+import { compressToTarget } from "@/lib/image/compress-to-target";
 
 type OutputFormat = "jpeg" | "webp" | "png";
 
@@ -11,7 +12,18 @@ type CompressionResult = {
   url: string;
   originalSize: number;
   compressedSize: number;
+  // Only set in "target size" mode:
+  extension?: string;
+  quality?: number;
+  width?: number;
+  height?: number;
+  scale?: number;
+  reachedTarget?: boolean;
 };
+
+type Mode = "quality" | "target";
+
+const TARGET_PRESETS_KB = [50, 100, 200, 500, 1000, 2000];
 
 function formatFileSize(bytes: number) {
   if (bytes < 1024) {
@@ -45,7 +57,11 @@ function getMimeType(format: OutputFormat) {
   return "image/png";
 }
 
-export default function ImageCompressor() {
+export default function ImageCompressor({
+  defaultTargetKb,
+}: {
+  defaultTargetKb?: number;
+} = {}) {
   const pathname = usePathname();
   const t = toolUiTranslations[getToolUiLocale(pathname)];
   const inputRef = useRef<HTMLInputElement>(null);
@@ -53,7 +69,15 @@ export default function ImageCompressor() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  const [format, setFormat] = useState<OutputFormat>("webp");
+  const [mode, setMode] = useState<Mode>(
+    defaultTargetKb ? "target" : "quality"
+  );
+  const [targetKb, setTargetKb] = useState(String(defaultTargetKb ?? 100));
+  const [notice, setNotice] = useState("");
+
+  const [format, setFormat] = useState<OutputFormat>(
+    defaultTargetKb ? "jpeg" : "webp"
+  );
   const [quality, setQuality] = useState(80);
 
   const [result, setResult] =
@@ -76,7 +100,8 @@ export default function ImageCompressor() {
     }
 
     setResult(null);
-  }, [format, quality]);
+    setNotice("");
+  }, [format, quality, mode, targetKb]);
 
   function selectFile(selectedFile: File | null) {
     if (!selectedFile) {
@@ -134,6 +159,57 @@ export default function ImageCompressor() {
     }
 
     setError("");
+    setNotice("");
+
+    if (mode === "target") {
+      const kb = Number(targetKb);
+
+      if (!Number.isFinite(kb) || kb < 5 || kb > 20000) {
+        setError("Enter a target size between 5 KB and 20,000 KB.");
+        return;
+      }
+
+      // Aim for 98% of the stated size so the file passes whether the
+      // destination counts 1 KB as 1,000 or 1,024 bytes.
+      const limit = Math.floor(kb * 1000 * 0.98);
+
+      if (file.size <= limit) {
+        setNotice(
+          `Your file is already ${formatFileSize(file.size)}, which is under ${kb} KB. No compression is needed.`
+        );
+        return;
+      }
+
+      setIsCompressing(true);
+
+      try {
+        const r = await compressToTarget(file, {
+          targetBytes: limit,
+          format: format === "webp" ? "image/webp" : "image/jpeg",
+        });
+
+        setResult({
+          blob: r.blob,
+          url: URL.createObjectURL(r.blob),
+          originalSize: file.size,
+          compressedSize: r.bytes,
+          extension: r.format === "image/webp" ? "webp" : "jpg",
+          quality: Math.round(r.quality * 100),
+          width: r.width,
+          height: r.height,
+          scale: r.scale,
+          reachedTarget: r.reachedTarget,
+        });
+      } catch (targetError) {
+        console.error(targetError);
+        setError(t.compressError);
+      } finally {
+        setIsCompressing(false);
+      }
+
+      return;
+    }
+
     setIsCompressing(true);
 
     try {
@@ -211,7 +287,10 @@ export default function ImageCompressor() {
       return;
     }
 
-    const extension = getOutputExtension(format);
+    const extension = result.extension ?? getOutputExtension(format);
+    const suffix = result.extension
+      ? `-${Number(targetKb)}kb`
+      : "-compressed";
 
     const originalName = file.name.replace(
       /\.[^/.]+$/,
@@ -221,7 +300,7 @@ export default function ImageCompressor() {
     const link = document.createElement("a");
 
     link.href = result.url;
-    link.download = `${originalName}-compressed.${extension}`;
+    link.download = `${originalName}${suffix}.${extension}`;
 
     document.body.appendChild(link);
     link.click();
@@ -241,6 +320,7 @@ export default function ImageCompressor() {
     setPreviewUrl(null);
     setResult(null);
     setError("");
+    setNotice("");
   }
 
   const reduction =
@@ -332,12 +412,45 @@ export default function ImageCompressor() {
               {t.compressionSettings}
             </h2>
 
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setMode("quality")}
+                className={`rounded-xl border px-4 py-3 text-sm font-medium transition ${
+                  mode === "quality"
+                    ? "border-blue-500 bg-blue-50 text-blue-700"
+                    : "border-gray-200 text-gray-600 hover:border-blue-200"
+                }`}
+              >
+                By quality
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("target");
+                  if (format === "png") setFormat("jpeg");
+                }}
+                className={`rounded-xl border px-4 py-3 text-sm font-medium transition ${
+                  mode === "target"
+                    ? "border-blue-500 bg-blue-50 text-blue-700"
+                    : "border-gray-200 text-gray-600 hover:border-blue-200"
+                }`}
+              >
+                To a target size
+              </button>
+            </div>
+
             <div className="mt-6">
               <label className="text-sm font-semibold text-gray-900">
                 {t.outputFormat}
               </label>
 
-              <div className="mt-3 grid grid-cols-3 gap-3">
+              <div
+                className={`mt-3 grid gap-3 ${
+                  mode === "target" ? "grid-cols-2" : "grid-cols-3"
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setFormat("jpeg")}
@@ -362,6 +475,7 @@ export default function ImageCompressor() {
                   WebP
                 </button>
 
+                {mode === "quality" && (
                 <button
                   type="button"
                   onClick={() => setFormat("png")}
@@ -373,10 +487,56 @@ export default function ImageCompressor() {
                 >
                   PNG
                 </button>
+                )}
               </div>
             </div>
 
-            {format !== "png" && (
+            {mode === "target" && (
+              <div className="mt-8">
+                <label
+                  htmlFor="target-kb"
+                  className="text-sm font-semibold text-gray-900"
+                >
+                  Target size (KB)
+                </label>
+
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <input
+                    id="target-kb"
+                    type="number"
+                    min="5"
+                    max="20000"
+                    inputMode="numeric"
+                    value={targetKb}
+                    onChange={(event) => setTargetKb(event.target.value)}
+                    className="w-32 rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                  />
+
+                  {TARGET_PRESETS_KB.map((kb) => (
+                    <button
+                      key={kb}
+                      type="button"
+                      onClick={() => setTargetKb(String(kb))}
+                      className={`rounded-full border px-3 py-2 text-xs font-medium transition ${
+                        Number(targetKb) === kb
+                          ? "border-blue-500 bg-blue-50 text-blue-700"
+                          : "border-gray-200 text-gray-600 hover:border-blue-200"
+                      }`}
+                    >
+                      {kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`}
+                    </button>
+                  ))}
+                </div>
+
+                <p className="mt-3 text-xs leading-5 text-gray-400">
+                  We keep the highest quality that fits under the limit and
+                  only shrink the dimensions if quality alone is not enough.
+                  Re-encoding removes EXIF metadata such as GPS location.
+                </p>
+              </div>
+            )}
+
+            {mode === "quality" && format !== "png" && (
               <div className="mt-8">
                 <div className="flex items-center justify-between">
                   <label
@@ -411,7 +571,7 @@ export default function ImageCompressor() {
               </div>
             )}
 
-            {format === "png" && (
+            {mode === "quality" && format === "png" && (
               <p className="mt-5 rounded-xl bg-gray-50 p-4 text-sm leading-6 text-gray-500">
                 {t.lossless}
               </p>
@@ -467,6 +627,24 @@ export default function ImageCompressor() {
                 </div>
               </div>
 
+              {result.quality !== undefined && (
+                <p className="mt-4 text-sm leading-6 text-gray-600">
+                  Quality {result.quality} · {result.width}×{result.height}px
+                  {result.scale !== undefined && result.scale < 1
+                    ? ` (scaled to ${Math.round(result.scale * 100)}% of the original size)`
+                    : ""}
+                </p>
+              )}
+
+              {result.reachedTarget === false && (
+                <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-800">
+                  We could not reach {targetKb} KB without shrinking this
+                  image below 35% of its original size, so this is the
+                  smallest version we could make. Try a larger target, crop the
+                  image first, or resize it with the Resize tool.
+                </p>
+              )}
+
               <button
                 type="button"
                 onClick={downloadResult}
@@ -474,6 +652,12 @@ export default function ImageCompressor() {
               >
                 {t.downloadCompressed}
               </button>
+            </div>
+          )}
+
+          {notice && (
+            <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
+              {notice}
             </div>
           )}
 
