@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ToolPage from "@/components/ToolPage";
+import ConverterDetails from "@/components/ConverterDetails";
 import { imageTools } from "@/lib/tools/tools";
 import { notFound } from "next/navigation";
 import { getTranslations } from "@/lib/i18n";
@@ -234,6 +235,7 @@ export default async function ToolSlugPage({
         inputFormat={tool.inputFormat}
         outputFormat={tool.outputFormat}
         locale="en"
+        extra={<ConverterDetails slug={tool.slug} />}
       />
     </>
   );

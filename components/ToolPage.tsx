@@ -10,6 +10,7 @@ type ToolPageProps = {
   inputFormat: "JPG" | "PNG" | "WebP";
   outputFormat: "png" | "jpeg" | "webp";
   locale?: Locale;
+  extra?: React.ReactNode;
 };
 
 function replaceVariables(
@@ -29,6 +30,7 @@ export default function ToolPage({
   inputFormat,
   outputFormat,
   locale = "en",
+  extra,
 }: ToolPageProps) {
   const t = getTranslations(locale);
 
@@ -270,6 +272,9 @@ export default function ToolPage({
           </div>
         </div>
       </section>
+
+      {/* Converter-specific details (measured data, tips, FAQ) */}
+      {extra}
 
       {/* Related Tools */}
       <section className="border-t border-blue-100 bg-blue-50/30">
