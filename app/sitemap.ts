@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { imageTools, pdfTools, utilityTools } from "@/lib/tools/tools";
 import { guides } from "@/lib/guides/guides";
 import { targetSizes } from "@/lib/tools/target-sizes";
+import { specPages } from "@/lib/tools/spec-pages";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...imageTools.map((t) => `/${t.slug}`),
     ...standaloneTools.map((slug) => `/${slug}`),
     ...targetSizes.map((t) => `/${t.slug}`),
+    ...specPages.map((p) => `/${p.slug}`),
     ...pdfTools.map((t) => `/${t.slug}`),
     ...utilityTools.map((t) => `/${t.slug}`),
     "/guides",
