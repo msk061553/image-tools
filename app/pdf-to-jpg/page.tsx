@@ -102,7 +102,7 @@ export default function PdfToJpgPage() {
         </div>
         <div className="mt-10 border-t pt-8">
           <h2 className="text-xl font-bold text-gray-900">More image tools</h2>
-          <p className="mt-2 leading-7 text-gray-600">Need to create a PDF from images? Try our <Link href="/jpg-to-pdf" className="font-medium text-blue-600 hover:text-blue-700">JPG to PDF converter</Link>. You can also convert between JPG, PNG, and WebP formats.</p>
+          <p className="mt-2 leading-7 text-gray-600">Need smaller files? Try our <Link href="/compress-image" className="font-medium text-blue-600 hover:text-blue-700">image compressor</Link>. You can also convert between JPG, PNG, and WebP formats.</p>
         </div>
       </div>
     </section>
